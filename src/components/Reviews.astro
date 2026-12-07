@@ -1,0 +1,70 @@
+---
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL } from '../site-config';
+
+// real, public Google reviews for this listing — verbatim, last-name shortened to an initial
+const reviews = [
+	{
+		name: 'Hariom Y.',
+		when: '2 months ago',
+		quote:
+			'Excellent stay! The apartment was clean, comfortable, spacious, and beautifully maintained. The location was great, and everything was exactly as expected. The owner was very helpful, polite, and responsive.',
+	},
+	{
+		name: 'Agilan V.',
+		when: '5 months ago',
+		quote:
+			'The best place I would recommend in Indore for short and long stays. The host was extremely kind, humble, and always willing to help whenever needed. The property was well-maintained, peaceful, and free from any disturbances.',
+	},
+	{
+		name: 'Jitender K.',
+		when: '5 months ago',
+		quote:
+			'We stayed with family for 5 days and never felt we were away from home. A nice studio apartment with a kitchen and other facilities — highly recommended, and calmer than a regular hotel.',
+	},
+];
+---
+
+<section class="bg-ink py-24 sm:py-32">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 grid gap-14 lg:grid-cols-[minmax(0,20rem)_1fr]">
+		<div>
+			<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+				<span class="h-px w-8 bg-gold/70"></span>
+				Google Reviews
+			</p>
+			<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl">
+				What guests say
+			</h2>
+
+			<div class="mt-8 border-t border-gold/15 pt-6">
+				<p class="font-serif text-4xl text-gold-light tabular-nums">
+					{GOOGLE_RATING}<span class="text-xl text-cream/50">/5</span>
+				</p>
+				<p class="mt-1 text-gold text-sm tracking-wide">★★★★★</p>
+				<p class="mt-2 text-xs text-cream/50 tabular-nums">from {GOOGLE_REVIEW_COUNT} Google reviews</p>
+			</div>
+
+			<a
+				href={GOOGLE_REVIEWS_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-6 inline-block rounded-full border border-gold/50 px-5 py-2.5 text-sm text-cream hover:border-gold hover:text-gold transition-colors"
+			>
+				Read all reviews on Google
+			</a>
+		</div>
+
+		<ul class="divide-y divide-gold/10 border-y border-gold/10">
+			{reviews.map((review) => (
+				<li class="py-7">
+					<p class="text-gold text-sm tracking-wide">★★★★★</p>
+					<p class="mt-3 text-cream/85 leading-relaxed max-w-[62ch]">"{review.quote}"</p>
+					<p class="mt-4 text-sm text-cream/50">
+						<span class="text-cream/80 font-medium">{review.name}</span>
+						<span class="mx-2 text-cream/30">·</span>
+						{review.when}
+					</p>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

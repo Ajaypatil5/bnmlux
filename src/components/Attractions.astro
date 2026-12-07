@@ -1,0 +1,84 @@
+---
+const attractions = [
+	{
+		name: 'Shri Annapurna Mandir',
+		zone: 'Annapurna Road',
+		intent: 'Pilgrimage & family stays',
+		note: 'A short walk away — the closest option for a puja visit or a family function at the mandir.',
+	},
+	{
+		name: 'Lal Bagh Palace',
+		zone: 'South-West Indore',
+		intent: 'Heritage & sightseeing',
+		note: 'A straightforward drive for a morning at the palace and its grounds.',
+	},
+	{
+		name: 'Regional Park',
+		zone: 'Pipliyapala',
+		intent: 'Weekend & family leisure',
+		note: 'Close enough for an evening walk by the lake without planning a whole outing around it.',
+	},
+	{
+		name: 'Rajwada Palace',
+		zone: 'Central Indore',
+		intent: 'Culture, shopping & Sarafa food',
+		note: 'Easy access to the old city, Sarafa Bazaar\'s night food market, and the surrounding shopping lanes.',
+	},
+	{
+		name: 'Kamla Nehru Zoo',
+		zone: 'AB Road',
+		intent: 'Family outings with kids',
+		note: 'A convenient half-day trip if you are travelling with children.',
+	},
+	{
+		name: 'Ahilya Devi Maheshwar Fort',
+		zone: 'NH-52',
+		intent: 'Day trips & highway stopovers',
+		note: 'On the route out of the city — a natural base the night before or after a Maheshwar trip.',
+	},
+	{
+		name: 'Maheshwar Ghat',
+		zone: 'Narmada riverfront',
+		intent: 'Spiritual & weekend getaway',
+		note: 'Pairs well with the fort visit for a full day along the Narmada.',
+	},
+];
+---
+
+<section class="bg-ink py-24 sm:py-32">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+			<span class="h-px w-8 bg-gold/70"></span>
+			Nearby
+		</p>
+		<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl max-w-2xl">
+			Close to what people actually come to Indore for
+		</h2>
+		<p class="mt-4 text-cream/60 max-w-[60ch] text-sm leading-relaxed">
+			From the mandir next door to a day trip along the Narmada, here's what's within reach and who it tends to suit.
+		</p>
+
+		<div class="mt-12 overflow-x-auto rounded-2xl border border-gold/15">
+			<table class="w-full min-w-[720px] text-left text-sm">
+				<thead class="bg-charcoal text-gold-light">
+					<tr>
+						<th class="px-5 py-4 font-serif font-medium">Attraction</th>
+						<th class="px-5 py-4 font-serif font-medium">Area</th>
+						<th class="px-5 py-4 font-serif font-medium">Best for</th>
+						<th class="px-5 py-4 font-serif font-medium">Why it's convenient</th>
+					</tr>
+				</thead>
+				<tbody>
+					{attractions.map((row, i) => (
+						<tr class={i % 2 === 0 ? 'bg-ink' : 'bg-charcoal/50'}>
+							<td class="px-5 py-4 text-cream/90 font-medium">{row.name}</td>
+							<td class="px-5 py-4 text-cream/60">{row.zone}</td>
+							<td class="px-5 py-4 text-cream/60">{row.intent}</td>
+							<td class="px-5 py-4 text-cream/70">{row.note}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>

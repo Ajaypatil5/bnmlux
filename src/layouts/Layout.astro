@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'B&M Luxury Accommodation | Deluxe & Family Suite Apartments in Indore',
+	description = 'Fully furnished Deluxe and Family Suite apartments near Annapurna Temple, Amitesh Nagar, Indore. King bed, sofa-cum-bed, private kitchenette. Book instantly on WhatsApp.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="/images/exterior/exterior-signage-01.jpg" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

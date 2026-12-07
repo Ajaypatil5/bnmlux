@@ -1,0 +1,141 @@
+---
+const photos = [
+	{ src: '/images/exterior/exterior-signage-01.jpg', alt: 'B&M Luxury Accommodation signage' },
+	{ src: '/images/deluxe-apartment/deluxe-bedroom-03.jpg', alt: 'Deluxe Apartment bedroom' },
+	{ src: '/images/family-suite/family-suite-living-03.jpg', alt: 'Family Suite living area' },
+	{ src: '/images/exterior/reception-02.jpg', alt: 'Reception area' },
+	{ src: '/images/deluxe-apartment/deluxe-living-02.jpg', alt: 'Deluxe Apartment living area' },
+	{ src: '/images/family-suite/family-suite-bedroom-02.jpg', alt: 'Family Suite bedroom' },
+	{ src: '/images/kitchenette/kitchenette-cooktop-01.jpg', alt: 'In-apartment kitchenette' },
+	{ src: '/images/exterior/entrance-lobby-01.jpg', alt: 'Entrance lobby' },
+];
+---
+
+<section id="gallery" class="bg-charcoal py-24 sm:py-32">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+			<span class="h-px w-8 bg-gold/70"></span>
+			Gallery
+		</p>
+		<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl">Inside B&amp;M</h2>
+
+		<div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3">
+			{photos.map((photo, i) => (
+				<button
+					type="button"
+					data-gallery-open={i}
+					aria-label={`View larger photo: ${photo.alt}`}
+					class:list={[
+						'block overflow-hidden rounded-xl border border-gold/10 group cursor-zoom-in',
+						i === 0 ? 'col-span-2 row-span-2 aspect-square sm:aspect-auto' : 'aspect-square',
+					]}
+				>
+					<img
+						src={photo.src}
+						alt={photo.alt}
+						loading="lazy"
+						class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+					/>
+				</button>
+			))}
+		</div>
+	</div>
+</section>
+
+<div
+	data-gallery-lightbox
+	class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/95 backdrop-blur-sm p-4 sm:p-8"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Photo gallery"
+>
+	<button
+		type="button"
+		data-gallery-close
+		aria-label="Close gallery"
+		class="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center justify-center w-11 h-11 rounded-full border border-gold/40 text-cream hover:border-gold hover:text-gold transition-colors"
+	>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+		</svg>
+	</button>
+
+	<button
+		type="button"
+		data-gallery-prev
+		aria-label="Previous photo"
+		class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full border border-gold/40 text-cream hover:border-gold hover:text-gold transition-colors"
+	>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+		</svg>
+	</button>
+
+	<figure class="max-w-5xl w-full">
+		<img data-gallery-image src="" alt="" class="w-full max-h-[78vh] object-contain rounded-lg" />
+		<figcaption data-gallery-caption class="mt-4 text-center text-sm text-cream/60"></figcaption>
+	</figure>
+
+	<button
+		type="button"
+		data-gallery-next
+		aria-label="Next photo"
+		class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full border border-gold/40 text-cream hover:border-gold hover:text-gold transition-colors"
+	>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+		</svg>
+	</button>
+</div>
+
+<script define:vars={{ photos }}>
+	const lightbox = document.querySelector('[data-gallery-lightbox]');
+	const imageEl = lightbox.querySelector('[data-gallery-image]');
+	const captionEl = lightbox.querySelector('[data-gallery-caption]');
+	let activeIndex = 0;
+
+	function render() {
+		const photo = photos[activeIndex];
+		imageEl.src = photo.src;
+		imageEl.alt = photo.alt;
+		captionEl.textContent = photo.alt;
+	}
+
+	function open(index) {
+		activeIndex = index;
+		render();
+		lightbox.classList.remove('hidden');
+		lightbox.classList.add('flex');
+		document.body.style.overflow = 'hidden';
+	}
+
+	function close() {
+		lightbox.classList.add('hidden');
+		lightbox.classList.remove('flex');
+		document.body.style.overflow = '';
+	}
+
+	function step(delta) {
+		activeIndex = (activeIndex + delta + photos.length) % photos.length;
+		render();
+	}
+
+	document.querySelectorAll('[data-gallery-open]').forEach((button) => {
+		button.addEventListener('click', () => open(Number(button.dataset.galleryOpen)));
+	});
+
+	lightbox.querySelector('[data-gallery-close]').addEventListener('click', close);
+	lightbox.querySelector('[data-gallery-prev]').addEventListener('click', () => step(-1));
+	lightbox.querySelector('[data-gallery-next]').addEventListener('click', () => step(1));
+
+	lightbox.addEventListener('click', (event) => {
+		if (event.target === lightbox) close();
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (lightbox.classList.contains('hidden')) return;
+		if (event.key === 'Escape') close();
+		if (event.key === 'ArrowLeft') step(-1);
+		if (event.key === 'ArrowRight') step(1);
+	});
+</script>

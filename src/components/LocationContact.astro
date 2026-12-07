@@ -1,0 +1,93 @@
+---
+import { PHONE_DISPLAY, EMAIL, ADDRESS, whatsappLink } from '../site-config';
+---
+
+<section class="bg-charcoal py-24 sm:py-32">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 grid gap-12 lg:grid-cols-2">
+		<div id="location">
+			<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+				<span class="h-px w-8 bg-gold/70"></span>
+				Location
+			</p>
+			<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl mb-6">Find us in Indore</h2>
+			<p class="text-cream/70 text-sm mb-6 leading-relaxed max-w-[52ch]">{ADDRESS}</p>
+			<div class="rounded-2xl overflow-hidden border border-gold/20">
+				<iframe
+					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.2884520908983!2d75.84814060000001!3d22.6803035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fda15831f52d%3A0x4a585b66145196ba!2sB%26M%20Luxury%20Accommodation!5e0!3m2!1sen!2sin!4v1796630719617!5m2!1sen!2sin"
+					width="600"
+					height="450"
+					style="border:0;"
+					class="w-full h-[380px]"
+					loading="lazy"
+					referrerpolicy="strict-origin-when-cross-origin"
+				></iframe>
+			</div>
+		</div>
+
+		<div id="contact">
+			<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+				<span class="h-px w-8 bg-gold/70"></span>
+				Booking Enquiry
+			</p>
+			<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl mb-6">Send us an enquiry</h2>
+
+			<form id="enquiry-form" class="space-y-4">
+				<div class="grid sm:grid-cols-2 gap-4">
+					<input required name="name" type="text" placeholder="Your name" class="w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm placeholder:text-cream/40 focus:border-gold outline-none" />
+					<input required name="phone" type="tel" placeholder="Phone number" class="w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm placeholder:text-cream/40 focus:border-gold outline-none" />
+				</div>
+				<div class="grid sm:grid-cols-2 gap-4">
+					<label class="block text-xs text-cream/50">
+						Check-in
+						<input name="checkin" type="date" class="mt-1 w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm focus:border-gold outline-none" />
+					</label>
+					<label class="block text-xs text-cream/50">
+						Check-out
+						<input name="checkout" type="date" class="mt-1 w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm focus:border-gold outline-none" />
+					</label>
+				</div>
+				<div class="grid sm:grid-cols-2 gap-4">
+					<select name="roomType" class="w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm focus:border-gold outline-none">
+						<option value="Deluxe Apartment">Deluxe Apartment</option>
+						<option value="Family Suite Apartment">Family Suite Apartment</option>
+						<option value="Not sure yet">Not sure yet</option>
+					</select>
+					<input name="guests" type="number" min="1" placeholder="No. of guests" class="w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm placeholder:text-cream/40 focus:border-gold outline-none" />
+				</div>
+				<textarea name="message" rows="3" placeholder="Anything else we should know?" class="w-full rounded-lg bg-ink border border-gold/20 px-4 py-3 text-sm placeholder:text-cream/40 focus:border-gold outline-none"></textarea>
+
+				<button type="submit" class="w-full rounded-full bg-gold py-3 text-ink font-medium hover:bg-gold-light transition-colors">
+					Send Enquiry on WhatsApp
+				</button>
+			</form>
+
+			<div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-cream/70">
+				<a href={whatsappLink('Hi B&M Luxury Accommodation, I would like to enquire about a booking.')} target="_blank" rel="noopener noreferrer" class="hover:text-gold">WhatsApp: {PHONE_DISPLAY}</a>
+				<a href={`tel:${PHONE_DISPLAY.replace(/\s/g, '')}`} class="hover:text-gold">Call: {PHONE_DISPLAY}</a>
+				<a href={`mailto:${EMAIL}`} class="hover:text-gold">Email: {EMAIL}</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { whatsappLink } from '../site-config';
+
+	const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const lines = [
+			'New booking enquiry — B&M Luxury Accommodation',
+			`Name: ${data.get('name')}`,
+			`Phone: ${data.get('phone')}`,
+			`Room type: ${data.get('roomType')}`,
+			`Guests: ${data.get('guests') || '-'}`,
+			`Check-in: ${data.get('checkin') || '-'}`,
+			`Check-out: ${data.get('checkout') || '-'}`,
+			`Message: ${data.get('message') || '-'}`,
+		];
+		window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
+	});
+</script>

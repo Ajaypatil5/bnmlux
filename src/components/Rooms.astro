@@ -1,0 +1,102 @@
+---
+import { whatsappLink } from '../site-config';
+
+const rooms = [
+	{
+		name: 'Deluxe Apartment',
+		tagline: '1 King Size Bed + Sofa-Cum-Bed',
+		description:
+			'A fully furnished private apartment built for couples, solo travellers and business stays — with a real kitchenette and living space, not just a hotel room.',
+		features: [
+			'1 King size bed',
+			'1 Sofa-cum-bed',
+			'Private kitchenette',
+			'Smart TV & air conditioning',
+			'Wardrobe & attached washroom',
+			'Sleeps up to 3 guests',
+		],
+		occupancy: 'Sleeps 3',
+		hero: '/images/deluxe-apartment/deluxe-bedroom-01.jpg',
+		gallery: [
+			'/images/deluxe-apartment/deluxe-bedroom-05.jpg',
+			'/images/deluxe-apartment/deluxe-living-01.jpg',
+			'/images/kitchenette/kitchenette-counter-01.jpg',
+		],
+	},
+	{
+		name: 'Family Suite Apartment',
+		tagline: '1 King Size Bed + 2 Sofa-Cum-Beds',
+		description:
+			'Our most spacious apartment, with extra sofa-cum-beds and a larger living area — purpose-built for families and groups travelling together.',
+		features: [
+			'1 King size bed',
+			'2 Sofa-cum-beds',
+			'Spacious living area',
+			'Private kitchenette',
+			'Smart TV & air conditioning',
+			'Sleeps up to 5-6 guests',
+		],
+		occupancy: 'Sleeps 5-6',
+		hero: '/images/family-suite/family-suite-bedroom-01.jpg',
+		gallery: [
+			'/images/family-suite/family-suite-living-01.jpg',
+			'/images/family-suite/family-suite-living-05.jpg',
+			'/images/family-suite/family-suite-studio-01.jpg',
+		],
+	},
+];
+---
+
+<section id="rooms" class="bg-ink py-24 sm:py-32">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<p class="flex items-center justify-center gap-3 text-gold tracking-[0.25em] text-xs uppercase mb-5">
+			<span class="h-px w-8 bg-gold/70"></span>
+			Rooms &amp; Suites
+			<span class="h-px w-8 bg-gold/70"></span>
+		</p>
+		<h2 class="font-serif text-balance tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl text-center">Choose your apartment</h2>
+
+		<div class="mt-14 grid gap-10 lg:grid-cols-2">
+			{rooms.map((room) => (
+				<article class="rounded-2xl border border-gold/15 overflow-hidden bg-charcoal/60">
+					<div class="relative">
+						<img src={room.hero} alt={`${room.name} at B&M Luxury Accommodation`} class="w-full h-72 object-cover" loading="lazy" />
+						<span class="absolute top-4 left-4 rounded-md border border-gold/30 bg-ink/70 backdrop-blur px-3 py-1 text-xs text-gold-light tabular-nums">
+							{room.occupancy}
+						</span>
+					</div>
+
+					<div class="grid grid-cols-3 gap-px bg-gold/10">
+						{room.gallery.map((src) => (
+							<img src={src} alt={`${room.name} interior view`} class="h-24 w-full object-cover" loading="lazy" />
+						))}
+					</div>
+
+					<div class="p-7">
+						<h3 class="font-serif text-2xl text-gold-light tracking-[-0.01em]">{room.name}</h3>
+						<p class="text-gold/80 text-sm mt-1">{room.tagline}</p>
+						<p class="text-cream/70 text-sm mt-4 leading-relaxed max-w-[48ch]">{room.description}</p>
+
+						<ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-cream/80">
+							{room.features.map((feature) => (
+								<li class="flex items-center gap-2">
+									<span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+									{feature}
+								</li>
+							))}
+						</ul>
+
+						<a
+							href={whatsappLink(`Hi B&M Luxury Accommodation, I would like to enquire about the ${room.name}.`)}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="mt-7 inline-block w-full text-center rounded-full bg-gold py-3 text-ink font-medium hover:bg-gold-light transition-colors"
+						>
+							Enquire About {room.name}
+						</a>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>

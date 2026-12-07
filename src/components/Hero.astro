@@ -1,0 +1,80 @@
+---
+import { whatsappLink, PHONE_DISPLAY, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../site-config';
+
+const slides = [
+	{ src: '/images/exterior/exterior-signage-01.jpg', alt: 'B&M Luxury Accommodation signage above the entrance', position: 'object-top' },
+	{ src: '/images/exterior/exterior-building-03.jpg', alt: 'B&M Luxury Accommodation building exterior, street view', position: 'object-top' },
+	{ src: '/images/exterior/exterior-signage-02.jpg', alt: 'B&M Luxury Accommodation ground-level signboard', position: 'object-[center_12%]' },
+	{ src: '/images/exterior/exterior-building-06.jpg', alt: 'B&M Luxury Accommodation building exterior, angled view', position: 'object-top' },
+];
+---
+
+<section class="relative min-h-[92vh] flex items-end overflow-hidden">
+	<div class="absolute inset-0" data-hero-carousel>
+		{slides.map((slide, i) => (
+			<img
+				src={slide.src}
+				alt={slide.alt}
+				class={`absolute inset-0 w-full h-full object-cover ${slide.position} transition-opacity duration-1000 ease-in-out`}
+				style={{ opacity: i === 0 ? 1 : 0 }}
+				loading={i === 0 ? 'eager' : 'lazy'}
+				fetchpriority={i === 0 ? 'high' : 'auto'}
+			/>
+		))}
+	</div>
+	<div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30"></div>
+	<div class="absolute inset-0 bg-ink/20"></div>
+
+	<div class="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 pb-20 pt-40">
+		<p class="flex items-center gap-3 text-gold tracking-[0.25em] text-xs sm:text-sm uppercase mb-5">
+			<span class="h-px w-8 bg-gold/70"></span>
+			B&amp;M Luxury Accommodation, Indore
+		</p>
+		<h1 class="font-serif text-balance tracking-[-0.03em] leading-[1.05] text-4xl sm:text-5xl md:text-6xl max-w-3xl">
+			Hits Core Guest Priorities
+		</h1>
+		<p class="mt-5 max-w-[46ch] text-cream/80 text-base sm:text-lg leading-relaxed">
+			Pairs cleanliness and comfort with a warm, residential "home away from home" feel—which sets apartment stays apart from standard hotels.
+		</p>
+
+		<div class="mt-9 flex flex-wrap items-center gap-6">
+			<div class="flex flex-wrap gap-4">
+				<a
+					href={whatsappLink('Hi B&M Luxury Accommodation, I would like to enquire about a booking.')}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="rounded-full bg-gold px-7 py-3 text-ink font-medium hover:bg-gold-light transition-colors"
+				>
+					Enquire on WhatsApp
+				</a>
+				<a
+					href={`tel:${PHONE_DISPLAY.replace(/\s/g, '')}`}
+					class="rounded-full border border-gold/60 px-7 py-3 text-cream hover:border-gold hover:text-gold transition-colors"
+				>
+					Call Now
+				</a>
+			</div>
+
+			<p class="text-sm text-cream/60 tabular-nums">
+				<span class="text-gold-light font-medium">{GOOGLE_RATING}★</span> on Google
+				<span class="text-cream/40">·</span> {GOOGLE_REVIEW_COUNT} reviews
+			</p>
+		</div>
+	</div>
+</section>
+
+<script>
+	const track = document.querySelector<HTMLElement>('[data-hero-carousel]');
+	const slides = track ? Array.from(track.querySelectorAll('img')) : [];
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (slides.length > 1 && !reduceMotion) {
+		let active = 0;
+		setInterval(() => {
+			const next = (active + 1) % slides.length;
+			slides[active].style.opacity = '0';
+			slides[next].style.opacity = '1';
+			active = next;
+		}, 5000);
+	}
+</script>

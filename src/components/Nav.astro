@@ -1,0 +1,34 @@
+---
+import { whatsappLink } from '../site-config';
+
+const links = [
+	{ href: '#rooms', label: 'Rooms & Suites' },
+	{ href: '#why-stay', label: 'Why Stay' },
+	{ href: '#gallery', label: 'Gallery' },
+	{ href: '#location', label: 'Location' },
+	{ href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="fixed top-0 inset-x-0 z-50 border-b border-gold/20 bg-ink/90 backdrop-blur">
+	<nav class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
+		<a href="#" class="font-serif text-xl tracking-[-0.01em]">
+			<span class="text-gold">B&amp;M</span> <span class="text-cream/90 text-sm tracking-[0.2em] align-middle">LUXURY ACCOMMODATION</span>
+		</a>
+
+		<ul class="hidden md:flex items-center gap-8 text-sm text-cream/80">
+			{links.map((link) => (
+				<li><a href={link.href} class="hover:text-gold transition-colors">{link.label}</a></li>
+			))}
+		</ul>
+
+		<a
+			href={whatsappLink('Hi B&M Luxury Accommodation, I would like to enquire about a booking.')}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="hidden sm:inline-block rounded-full border border-gold px-5 py-2 text-sm text-gold hover:bg-gold hover:text-ink transition-colors"
+		>
+			Book on WhatsApp
+		</a>
+	</nav>
+</header>
